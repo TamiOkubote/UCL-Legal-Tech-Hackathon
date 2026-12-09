@@ -6,6 +6,10 @@ An offline consumer-evidence tool for student advisers investigating subscriptio
 
 **Demo:** download this repository, then open [`index.html`](index.html) in a browser. No server, installation or API key is needed. GitHub's file viewer displays HTML source; download the file to run it locally.
 
+[![Guided walkthrough of CampusPlus Billing Auditor (1:45)](docs/demo.gif)](docs/demo.mp4)
+
+**[Watch the full guided demo (MP4, 1:45, subtitled)](docs/demo.mp4)** — top-to-bottom walkthrough covering the hero, investigation scope, dataset reconciliation, `CUS0010` walkthrough, interactive evidence workbench, `CUS0138` resolved-complaint caution, event-ID search, adviser checklist, Checkout A/B cohorts, statutory legal scope, and SHA-256 manifest.
+
 **Proposal:** [evidence, legal reasoning and three-minute presentation plan](docs/CampusPlus_Proposal.pdf).
 
 ### Findings from the fictional supplied dataset
