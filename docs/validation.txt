@@ -1,0 +1,24 @@
+Validation performed on 9 December 2026
+
+PASS: Six billing-rule unit tests.
+PASS: All input keys unique and non-null; customer foreign keys valid.
+PASS: Complaint event links exist and refer to the same customer.
+PASS: Required event dates within observation window.
+PASS: Successful cancellation/effective-date and subscription-status consistency.
+PASS: Independent pandas many-to-one reconciliation identifies exactly:
+      TX0512, TX0404, TX0899, TX0676, TX0677; GBP 49.95 total.
+PASS: 300 initial payments + 614 expected renewals + 5 extra renewals = 919.
+PASS: 919 unique transaction IDs in rendered customer data; no join inflation.
+PASS: 16 of 19 customers with failed/pending attempts later succeeded.
+PASS: Chromium opens the offline HTML without JavaScript errors.
+PASS: Initial five-customer review queue; customer selection and timeline.
+PASS: Search by event ID; empty-result state; review-group switching.
+PASS: JSON case export downloads and contains the selected customer's records.
+PASS: 390-pixel mobile layout has no horizontal overflow.
+PASS: Desktop report and five-page proposal rendered for visual inspection.
+
+Limits: print dialog is provided using the browser's native window.print;
+interactive printer selection was not automated. No legal outcome labels,
+refund ledger, user study or live production integration were available.
+
+Repository packaging verification: 11 unit/regression tests passed; rebuild from bundled data reproduced the five discrepancies and GBP49.95 total.
