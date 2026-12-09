@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231e1f1e'/%3E%3Cpath d='M16 5v22M10 27h12M7 11h18M7 11l-3 8h6zm18 0l-3 8h6z' fill='none' stroke='%23e3e4dc' stroke-width='1.5'/%3E%3C/svg%3E">
   <title>CampusPlus. | Billing Evidence Auditor</title>
   <style>
     :root {
@@ -2017,6 +2018,7 @@
       renderList();
       renderDetail();
       if (shouldScroll) {
+        try { history.replaceState(null, '', '#auditor'); } catch (_) {}
         $('auditor').scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }
@@ -2035,6 +2037,7 @@
         if (first) selected = first.customer_id;
         renderList();
         renderDetail();
+        try { history.replaceState(null, '', '#auditor'); } catch (_) {}
         $('auditor').scrollIntoView({ behavior: 'smooth', block: 'start' });
       };
     });
