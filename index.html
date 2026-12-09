@@ -1422,6 +1422,10 @@
       }
     }
 
+    .print-only {
+      display: none;
+    }
+
     @media print {
       .topbar,
       .hero,
@@ -1432,12 +1436,17 @@
       .panel-queue,
       .dossier-controls,
       .tabs,
+      .tab-non-timeline,
       #cohort-section,
       .quote-band,
       #legal,
       #integrity,
       .closing-banner {
         display: none !important;
+      }
+
+      .print-only {
+        display: block !important;
       }
 
       body {
@@ -2178,22 +2187,24 @@
         adviserText = '<strong>Next step:</strong> No billing discrepancy was detected against the Data Dictionary rules. Other consumer concerns (such as price clarity or fairness of terms) may still require review.';
       }
 
+      const timelineHtml = `
+        <div class="timeline">
+          ${events.map(e => `
+            <div class="tl-event ${e.cls}">
+              <div class="tl-meta">
+                <span class="tl-date">${day(e.date)} · ${esc(e.id)}</span>
+                <span class="badge ${e.badgeCls || ''}">${esc(e.badge)}</span>
+              </div>
+              <div class="tl-kind">${esc(e.kind)}</div>
+              <p>${esc(e.text)}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
       let tabBody = '';
       if (activeTab === 'timeline') {
-        tabBody = `
-          <div class="timeline">
-            ${events.map(e => `
-              <div class="tl-event ${e.cls}">
-                <div class="tl-meta">
-                  <span class="tl-date">${day(e.date)} · ${esc(e.id)}</span>
-                  <span class="badge ${e.badgeCls || ''}">${esc(e.badge)}</span>
-                </div>
-                <div class="tl-kind">${esc(e.kind)}</div>
-                <p>${esc(e.text)}</p>
-              </div>
-            `).join('')}
-          </div>
-        `;
+        tabBody = timelineHtml;
       } else if (activeTab === 'records') {
         tabBody = `
           <div class="eyebrow" style="margin-bottom:8px;">Payments (${c.payments.length})</div>
@@ -2322,7 +2333,7 @@
           <button type="button" class="tab-btn ${activeTab === 'checklist' ? 'active' : ''}" data-tab="checklist">Adviser Evidence Checklist</button>
         </div>
 
-        ${tabBody}
+        ${activeTab === 'timeline' ? tabBody : `<div class="tab-non-timeline">${tabBody}</div><div class="print-only">${timelineHtml}</div>`}
       `;
 
       document.querySelectorAll('[data-tab]').forEach(btn => {
