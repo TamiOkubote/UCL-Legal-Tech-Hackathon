@@ -12,6 +12,8 @@ An offline consumer-evidence tool for student advisers investigating subscriptio
 
 **Proposal:** [evidence, legal reasoning and three-minute presentation plan](docs/CampusPlus_Proposal.pdf).
 
+**Slides:** [CampusPlus Billing Auditor presentation deck (PPTX, 8 slides)](docs/CampusPlus_Billing_Auditor_Slides.pptx).
+
 ### Findings from the fictional supplied dataset
 
 - 300 customers and 919 recorded payments reviewed.
