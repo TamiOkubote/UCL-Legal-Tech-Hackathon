@@ -2335,7 +2335,7 @@
 
         ${c.renewals_after_unsuccessful_attempt.length ? `
           <div class="context-note">
-            <strong>Contextual review prompt:</strong> ${esc(c.renewals_after_unsuccessful_attempt.join(', '))} occurred after a failed or pending cancellation attempt but before effective cancellation. Retained for adviser review without inflating billing discrepancy counts.
+            <strong>Contextual review prompt:</strong> ${esc(c.renewals_after_unsuccessful_attempt.join(', '))} occurred after a failed or pending cancellation attempt${c.effective_date ? ` and before effective cancellation (${day(c.effective_date)})` : ' (no effective cancellation is recorded)'}. Retained for adviser review without inflating billing discrepancy counts.
           </div>
         ` : ''}
 
