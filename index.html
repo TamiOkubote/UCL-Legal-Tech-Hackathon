@@ -1913,7 +1913,19 @@
       ? 'CUS0010'
       : (data.customers[0]?.customer_id || '');
     let activeTab = 'timeline';
-    const checklistState = {};
+    const CHECKLIST_STORAGE_KEY = 'campusplus_checklist_v1';
+    let checklistState = {};
+    try {
+      const stored = window.sessionStorage.getItem(CHECKLIST_STORAGE_KEY);
+      if (stored) checklistState = JSON.parse(stored);
+    } catch (_) {
+      checklistState = {};
+    }
+    function saveChecklistState() {
+      try {
+        window.sessionStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(checklistState));
+      } catch (_) {}
+    }
 
     const MISSING_ITEMS = [
       { key: 'terms', title: 'Contract Terms T1', desc: 'Confirm renewal notice, cancellation mechanics, and fairness/transparency under CRA 2015.' },
@@ -2347,6 +2359,7 @@
         cb.onchange = () => {
           checklistState[c.customer_id] = checklistState[c.customer_id] || {};
           checklistState[c.customer_id][cb.dataset.check] = cb.checked;
+          saveChecklistState();
         };
       });
 
